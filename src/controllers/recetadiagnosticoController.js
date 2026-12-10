@@ -1,7 +1,7 @@
 
 const supabase = require('../config/supabase');
 
-// GET: Obtener todas las relaciones receta-diagnóstico
+
 exports.obtenerRecetaDiagnosticos = async (req, res) => {
     const { data, error } = await supabase
         .from('receta_diagnostico')
@@ -17,7 +17,7 @@ exports.obtenerRecetaDiagnosticos = async (req, res) => {
     res.json(data);
 };
 
-// GET: Obtener diagnósticos de una receta
+
 exports.obtenerDiagnosticosPorReceta = async (req, res) => {
     const { id } = req.params;
 
@@ -62,7 +62,7 @@ exports.obtenerRecetaDiagnosticoPorId = async (req, res) => {
     }
 };
 
-// POST: Asociar diagnóstico a receta
+
 exports.crearRecetaDiagnostico = async (req, res) => {
     const { id_receta, id_diagnostico } = req.body;
 

@@ -1,7 +1,7 @@
 
 const supabase = require('../config/supabase');
 
-// GET: Obtener todas las recetas
+
 exports.obtenerRecetas = async (req, res) => {
     const { data, error } = await supabase
         .from('recetas')
@@ -17,7 +17,7 @@ exports.obtenerRecetas = async (req, res) => {
     res.json(data);
 };
 
-// GET: Obtener receta por ID
+
 exports.obtenerRecetaPorId = async (req, res) => {
     const { id } = req.params;
 
@@ -80,7 +80,7 @@ exports.obtenerHistorialRecetas = async (req, res) => {
 };
 
 
-// POST: Crear receta
+
 exports.crearReceta = async (req, res) => {
     const {
         id_paciente,
@@ -107,7 +107,7 @@ exports.crearReceta = async (req, res) => {
         });
     }
 
-    // Verificar que el paciente exista y esté activo
+    
     const { data: paciente, error: errorPaciente } = await supabase
         .from('pacientes')
         .select('id, activo')

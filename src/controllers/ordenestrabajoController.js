@@ -1,7 +1,7 @@
 
 const supabase = require('../config/supabase');
 
-// GET: Obtener todas las órdenes
+
 exports.obtenerOrdenes = async (req, res) => {
     const { data, error } = await supabase
         .from('ordenes_trabajo')
@@ -18,7 +18,7 @@ exports.obtenerOrdenes = async (req, res) => {
     res.json(data);
 };
 
-// GET: Obtener orden por ID
+
 exports.obtenerOrdenPorId = async (req, res) => {
     const { id } = req.params;
 
@@ -40,7 +40,6 @@ exports.obtenerOrdenPorId = async (req, res) => {
     res.json(data);
 };
 
-// POST: Crear orden de trabajo
 exports.crearOrden = async (req, res) => {
     const {
         id_paciente,

@@ -1,7 +1,7 @@
 
 const supabase = require('../config/supabase');
 
-// GET: Obtener todos los diagnósticos
+
 exports.obtenerDiagnosticos = async (req, res) => {
     const { data, error } = await supabase
         .from('diagnosticos')
@@ -13,7 +13,7 @@ exports.obtenerDiagnosticos = async (req, res) => {
     res.json(data);
 };
 
-// GET: Obtener diagnóstico por ID
+
 exports.obtenerDiagnosticoPorId = async (req, res) => {
     const { id } = req.params;
 
@@ -30,7 +30,7 @@ exports.obtenerDiagnosticoPorId = async (req, res) => {
     res.json(data);
 };
 
-// POST: Crear diagnóstico
+
 exports.crearDiagnostico = async (req, res) => {
     const { nombre } = req.body;
 

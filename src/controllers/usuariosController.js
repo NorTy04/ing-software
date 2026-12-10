@@ -2,7 +2,7 @@
 const supabase = require('../config/supabase');
 const bcrypt = require('bcryptjs');
 
-// GET: Obtener todos los usuarios
+
 exports.obtenerUsuarios = async (req, res) => {
     const { nombre } = req.params;
     const { data, error } = await supabase
@@ -13,7 +13,7 @@ exports.obtenerUsuarios = async (req, res) => {
     res.json(data);
 };
 
-// GET: Obtener usuario por ID
+
 exports.obtenerUsuarioPorId = async (req, res) => {
     const { id } = req.params;
 
@@ -28,7 +28,7 @@ exports.obtenerUsuarioPorId = async (req, res) => {
     res.json(data);
 };
 
-// POST: Crear usuario
+
 exports.crearUsuario = async (req, res) => {
     try {
         const { rut, nombre, correo, contrasena, rol } = req.body;
