@@ -64,3 +64,30 @@ exports.crearUsuario = async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 };
+
+exports.login = async (req, res) => {
+  const { nombre, contrasena } = req.body;
+
+  if (!nombre || !contrasena) {
+    return res.status(400).json({ error: 'Nombre de usuario y contraseña son obligatorios' });
+  }
+
+
+  const { data: user, error } = await supabase
+    .from('usuarios')
+    .select('id_usuario, nombre, contrasena, rol')
+    .eq('nombre', nombre)
+    .maybeSingle();
+
+  if (error) return res.status(500).json({ error: 'Error al consultar la base de datos' });
+
+
+  if (!user || !(await bcrypt.compare(contrasena, user.contrasena))) {
+    return res.status(401).json({ error: 'Usuario o contraseña incorrectos' });
+  }
+
+  return res.status(200).json({
+    mensaje: 'Inicio de sesión exitoso',
+    usuario: { id: user.id_usuario, nombre: user.nombre, rol: user.rol }
+  });
+};
